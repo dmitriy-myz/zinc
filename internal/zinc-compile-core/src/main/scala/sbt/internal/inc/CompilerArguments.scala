@@ -159,7 +159,7 @@ final class CompilerArguments(
 
   private[this] val isScalaLibrary: Path => Boolean = file => {
     val name = file.getFileName.toString
-    name.contains(ArtifactInfo.ScalaLibraryID) ||
+    (name == ArtifactInfo.ScalaLibraryID + ".jar") ||
     scalaInstance.libraryJars.exists(_.getName == name)
   }
 }
